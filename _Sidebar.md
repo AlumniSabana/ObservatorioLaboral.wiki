@@ -34,4 +34,5 @@
 - [Informes e insights](Dev-Informes-e-insights)
 - [Asistentes de IA](Dev-Asistentes-de-IA)
 - [Cómo extender](Dev-Como-extender)
+- [Pruebas automáticas](Dev-Pruebas-automaticas)
 - [Problemas conocidos](Dev-Problemas-conocidos)

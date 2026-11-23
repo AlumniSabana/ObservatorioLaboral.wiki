@@ -46,7 +46,8 @@ Para quien continúe el desarrollo: cómo está construida la aplicación, de la
 10. [Informes e insights](Dev-Informes-e-insights)
 11. [Asistentes de IA](Dev-Asistentes-de-IA)
 12. [Cómo extender el sistema](Dev-Como-extender)
-13. [Problemas conocidos y deuda técnica](Dev-Problemas-conocidos)
+13. [Pruebas automáticas](Dev-Pruebas-automaticas)
+14. [Problemas conocidos y deuda técnica](Dev-Problemas-conocidos)
 
 ---
 

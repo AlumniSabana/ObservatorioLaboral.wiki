@@ -45,7 +45,19 @@ Next.js (App Router) + React + TypeScript + Tailwind v4 + Recharts + jsPDF + luc
 - **Fondo de página** `--page-bg` (`#EEF2F8`) y tarjetas blancas; la barra lateral mantiene el azul institucional.
 - **Tipografía**: *Libre Franklin* (cuerpo, `--font-body`) y *Playfair Display* (títulos h1/h2, `--font-heading`), cargadas con `next/font` en `layout.tsx`.
 - **Logo**: `public/logo-talenthub.jpeg` (JPEG con fondo blanco, por eso va en una ficha blanca sobre la barra azul).
-- **Modo oscuro**: la plantilla de Next aún reacciona a `prefers-color-scheme`; las tarjetas usan `dark:` de Tailwind y el resultado no está pulido. Es una decisión de producto pendiente (ver [Problemas conocidos](Dev-Problemas-conocidos)).
+- **Modo claro y oscuro**: sigue `prefers-color-scheme` del sistema (no hay interruptor manual). Los componentes **no usan `--sabana-*` para texto, superficies ni bordes**, sino tokens semánticos definidos en `globals.css` con su valor oscuro en el bloque `@media (prefers-color-scheme: dark)`:
+
+  | Token | Uso |
+  |---|---|
+  | `--ink-strong`, `--ink-navy`, `--ink-soft`, `--ink-muted` | Texto (títulos, acentos, secundario, etiquetas) |
+  | `--surface`, `--tint`, `--cream`, `--page-bg` | Tarjetas, chips/pistas de barras, avisos suaves, fondo de página |
+  | `--line`, `--line-soft` | Bordes |
+  | `--chart-1`, `--chart-grid`, `--mapa-0…5`, `--mapa-sin` | Serie principal de las gráficas, rejilla y escala del mapa (en oscuro, más volumen = más luminoso) |
+  | `--warn-text`, `--warn-text-2`, `--ok-text` | Estados |
+
+  La paleta `--sabana-*` queda como color de **marca** (barra lateral, botones y cabeceras de tabla con texto blanco). Las clases de Tailwind sin variante `dark:` (`bg-white`, `text-zinc-500`, `bg-red-50`…) se remapean una sola vez en `globals.css`, y la barra lateral (`<aside>`) conserva siempre su paleta. `--white-background` se mantiene en `#fff` porque los *tooltips* lo usan como color de **texto**; para fondos usa `--surface`. Al crear un componente, usa los tokens y revisa la página en ambos esquemas.
+
+![Tendencias por departamento en modo oscuro](images/dev-modo-oscuro.png)
 
 ## Patrones a respetar
 - **URL del backend**: `const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000'`.

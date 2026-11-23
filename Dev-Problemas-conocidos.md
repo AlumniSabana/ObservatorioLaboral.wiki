@@ -14,7 +14,7 @@ Lista honesta de lo que **no está resuelto**, con su causa y qué haría falta.
 | 6 | Inglés residual en top-15 al filtrar programa + experiencia en mercados Adzuna | Faltan modificadores en la composición (`supply chain`, `early childhood`, `area manager operations`) | Curar `CARGOS` con `/tendencias/cargos-descartados` y las ~40 propuestas del informe de QA |
 | 7 | El **respaldo** de `traducir_cargo` pierde preposiciones (“Analista compras”) y duplica cargos (“Analista de inversiones” / “Analista inversiones”) | `normalize_title` quita `de/la/en/y` antes del diccionario | Respaldo desde el título crudo |
 | 8 | **Empresas duplicadas** por variante (EY/ey, Adecco ×3, Manpower ×2) y placeholders (“Confidential Careers”, “Importante empresa del sector X”) | Sin normalización de clave de empresa | Clave normalizada + regex de prefijo en `_EMPRESAS_CONFIDENCIALES` |
-| 9 | **2 de los 18 sectores sin datos** (Agroindustria; Energía, agua y servicios públicos) | Ninguna etiqueta fuente se mapea allí | Revisar el mapeo `GRUPOS_SECTOR` |
+| 9 | **Agroindustria y sector agropecuario casi sin datos** (~24 vacantes en toda la muestra; no alcanza para una tendencia) | Adzuna no tiene categoría agropecuaria y la heurística por título (`sector_de_vacante`) solo encuentra unos pocos oficios; Google Jobs y LinkedIn no traen sector | Una fuente con sector agropecuario real (p. ej. cargos del SPE por CIUO). *Energía, agua y servicios públicos* ya recibe datos (~690 vacantes) por esa misma heurística |
 | 10 | Competencias O\*NET: ~13 tecnologías en inglés; **EyF y EyF Virtual sin skills** (SOC `13-2051.00`) | Traducciones faltantes; ese SOC no trae skills en O\*NET | Revisar el SOC asignado y traducir |
 | 11 | 7 programas con **exactamente el mismo análisis salarial** | GEIH pivotada por CNO de 2 dígitos | Mayor granularidad requiere otra fuente |
 | 12 | **El SPE está congelado** en sep-2023 | Los anexos son cortes puntuales | Cargar un corte nuevo cuando se publique |
@@ -24,28 +24,35 @@ Lista honesta de lo que **no está resuelto**, con su causa y qué haría falta.
 
 | # | Problema | Detalle |
 |---|---|---|
-| 14 | **Perfil ocupacional: condición de carrera.** Si cambias de programa mientras carga el anterior, una respuesta vieja puede pisar a la nueva y se ven datos mezclados (p. ej. ocupación de un programa con competencias de otro) | `perfil-ocupacional/page.tsx` no cancela la petición anterior. Arreglo típico: bandera de “vigente” o `AbortController` en el `useEffect` |
-| 15 | **Informe general (PDF):** las barras de “Cargos crecientes” salen **todas llenas** | El índice de tendencia llega al tope (100) en muchos cargos; mostrar vacantes o el *score* real en vez del tope |
-| 16 | **Modo oscuro** sin pulir | La plantilla reacciona a `prefers-color-scheme`; con el sistema en oscuro, el texto navy queda sobre tarjetas oscuras. Decisión de producto: pulirlo o forzar el esquema claro (`color-scheme: light`) |
-| 17 | Dashboard de Empresas muestra “Costo medio: · modelos: —” cuando está vacío | Cosmético: ocultar la línea si no hay datos |
-| 18 | El título de la pestaña aún dice “Alumni Sabana - Observatorio Laboral” | `metadata` en `layout.tsx`; el logo ya es TalentHub |
-| 19 | `/conditions` y `/demand` | Páginas estáticas heredadas, fuera del menú y sin datos reales: eliminar o conectar |
-| 20 | El archivo `public/logo-alumni.png` ya no se usa | Se puede eliminar |
+| 14 | **Informe general (PDF):** las barras de “Cargos crecientes” salen **todas llenas** | El índice de tendencia llega al tope (100) en muchos cargos; mostrar vacantes o el *score* real en vez del tope |
+| 15 | Dashboard de Empresas muestra “Costo medio: · modelos: —” cuando está vacío | Cosmético: ocultar la línea si no hay datos |
+| 16 | El título de la pestaña aún dice “Alumni Sabana - Observatorio Laboral” | `metadata` en `layout.tsx`; el logo ya es TalentHub |
+| 17 | `/conditions` y `/demand` | Páginas estáticas heredadas, fuera del menú y sin datos reales: eliminar o conectar |
+| 18 | El archivo `public/logo-alumni.png` ya no se usa | Se puede eliminar |
 
 ## Operación y seguridad
 
 | # | Problema | Detalle |
 |---|---|---|
-| 21 | **`POST /tendencias/recolectar` es síncrono** (20+ min) | El navegador puede cortar la petición; el resultado queda en `/tendencias/actualizacion/estado` pero la UI no lo consulta al recargar. Usar la consola o hacer la corrida asíncrona |
-| 22 | Sin límite de intentos en `/auth/login`; CORS `*` con `allow_credentials` | Añadir *rate limiting* y fijar orígenes en producción |
-| 23 | Credenciales de prueba conocidas | Cambiar `ADMIN_EMAIL`/`ADMIN_PASSWORD` antes de producción |
-| 24 | **`POST /informes/extraer`**: sin límite de tamaño de archivo | Ahora es solo Admin, pero conviene limitar los MB |
-| 25 | Las preguntas del chat pueden contener datos personales | Definir retención (sugerido 90 días) |
-| 26 | Dos `GEMINI_API_KEY` en dos entornos | Confirmar a qué proyecto de GCP se factura cada una; una sin acceso a `generateContent` devuelve 403 |
-| 27 | `WinError 10035` en el servidor local de Windows durante cargas en frío | Transitorio; reintentar funciona |
-| 28 | **Sin suite de pruebas automatizadas** | La verificación es manual (`tsc`, scripts en memoria, revisión visual) |
+| 19 | **`POST /tendencias/recolectar` es síncrono** (20+ min) | El navegador puede cortar la petición; el resultado queda en `/tendencias/actualizacion/estado` pero la UI no lo consulta al recargar. Usar la consola o hacer la corrida asíncrona |
+| 20 | Sin límite de intentos en `/auth/login`; CORS `*` con `allow_credentials` | Añadir *rate limiting* y fijar orígenes en producción |
+| 21 | **`POST /informes/extraer`**: sin límite de tamaño de archivo | Ahora es solo Admin, pero conviene limitar los MB |
+| 22 | Las preguntas del chat pueden contener datos personales | Definir retención (sugerido 90 días) |
+| 23 | Dos `GEMINI_API_KEY` en dos entornos | Confirmar a qué proyecto de GCP se factura cada una; una sin acceso a `generateContent` devuelve 403 |
+| 24 | `WinError 10035` en el servidor local de Windows durante cargas en frío; y, sin `PYTHONUTF8=1`, errores `charmap` por emojis en mensajes de depuración | Transitorio / de entorno; reintentar o definir `PYTHONUTF8=1` |
+
+## Resuelto recientemente
+Para que no se vuelvan a abrir por error:
+
+| Qué | Cómo se resolvió |
+|---|---|
+| **Modo oscuro sin pulir** | Tokens semánticos (`--ink-*`, `--surface`, `--line`, `--chart-1`, `--mapa-*`…) con sus valores oscuros en `globals.css`; la barra lateral conserva su paleta. Ver [Frontend](Dev-Frontend) |
+| **Perfil ocupacional: datos mezclados al cambiar rápido de programa** | Las cargas por filtro descartan las respuestas viejas (`AbortController` en Perfil y Salarios; contador de petición vigente en Tendencias y Competencias) |
+| **Credenciales de prueba conocidas** | Cambiadas por el equipo para producción |
+| **2 de los 18 sectores sin datos** | *Energía, agua y servicios públicos* se puebla con `sector_de_vacante`; *Agroindustria* queda con pocos datos (ver #9) |
+| **Sin pruebas automáticas** | Ver [Pruebas automáticas](Dev-Pruebas-automaticas) |
 
 ## Documentación
-- El `README.md` de la raíz está **parcialmente desactualizado**: aún menciona GitHub Pages / exportación estática, LinkedIn “desactivado por defecto” y `document-reader.tsx` (eliminado). Esta wiki es la referencia vigente.
+- El `README.md` de la raíz se actualizó al estado actual (Vercel + Render, roles, pruebas); esta wiki es la referencia detallada.
 - `.github/workflows/nextjs.yml` (despliegue a GitHub Pages) es **legado**: el frontend se sirve desde Vercel.
 - Existe `docs/` con los informes de QA y de entregas, útiles como contexto histórico de decisiones.

@@ -4,6 +4,8 @@ El **Observatorio Laboral** es una plataforma de TalentHub UniSabana que analiza
 
 **No necesitas cuenta.** Todos los análisis son de libre consulta. La sesión de Administrador existe solo para quien actualiza y cura la información (ver la [Guía del administrador](Admin-Acceso-y-sesion)).
 
+**Modo claro u oscuro:** la aplicación sigue la apariencia de tu dispositivo; no hay que configurar nada.
+
 ## El menú lateral
 
 ![Pantalla principal con el menú lateral](images/tendencias-01-filtros-kpis.png)

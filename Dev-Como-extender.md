@@ -70,4 +70,4 @@ Los anexos del SPE llegan hasta sep-2023 y **no se actualizan solos**. Cuando se
 - `python -c "import main"` desde `src/backend`.
 - Para datos: script en memoria con filas reales, antes/después, con ejemplos.
 - Para UI: abre la página con y **sin** sesión de Admin y revisa la consola.
-- No hay una suite de pruebas automatizadas: la verificación es manual + scripts. Si añades lógica no trivial, deja al menos una comprobación pequeña.
+- Corre las pruebas automáticas (`python -m pytest` en `src/backend`, `npm test` en la raíz; ver [Pruebas automáticas](Dev-Pruebas-automaticas)). Si añades lógica no trivial, añade su prueba; si añades una ruta que modifica datos, agrégala a `RUTAS_ADMIN` en `tests/test_auth.py`.
